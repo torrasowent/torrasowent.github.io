@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Pedro Torras</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* LED AZUL */
+h1 {
+  font-size: 55px;
+  letter-spacing: 3px;
+  color: #00aaff;
+  text-shadow:
+    0 0 5px #00aaff,
+    0 0 15px #00aaff,
+    0 0 30px #00aaff,
+    0 0 60px #00aaff;
+  animation: glow 2s ease-in-out infinite alternate;
+  margin: 0;
+}
+
+@keyframes glow {
+  from {
+    text-shadow:
+      0 0 5px #00aaff,
+      0 0 15px #00aaff,
+      0 0 30px #00aaff;
+  }
+  to {
+    text-shadow:
+      0 0 10px #00aaff,
+      0 0 25px #00aaff,
+      0 0 50px #00aaff,
+      0 0 80px #00aaff;
+  }
+}
+
+p {
+  margin: 10px 0 40px;
+  color: #aaa;
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+.links a {
+  padding: 10px 20px;
+  border: 1px solid #00aaff;
+  border-radius: 30px;
+  color: #00aaff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.links a:hover {
+  background: #00aaff;
+  color: black;
+  box-shadow: 0 0 20px #00aaff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<h1>João Pedro Leão</h1>
+<p>Torras</p>
+
+<div class="links">
+  <a href="https://github.com/torrasowent">GitHub</a>
+  <a href="https://www.instagram.com/leao.zs/">Instagram</a>
+  <a href="https://www.linkedin.com/in/joão-pedro-leão-91513a3aa/">LinkedIn</a>
+  <a href="mailto:joaopedroleaosoares12@mail.com">Email</a>
+</div>
+
+<script>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+const PARTICLE_COUNT = 120;
+const MAX_DIST = 100;
+
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.7,
+    vy: (Math.random() - 0.5) * 0.7
+  });
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(0,0,0,0.5)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(p.x, p.y, 2, 2);
+  });
+
+  // desenhar teias suaves
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      let dx = particles[i].x - particles[j].x;
+      let dy = particles[i].y - particles[j].y;
+      let dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < MAX_DIST) {
+        ctx.strokeStyle = "rgba(255,255,255," + (1 - dist / MAX_DIST) + ")";
+        ctx.lineWidth = 0.3;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
